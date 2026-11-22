@@ -6,6 +6,7 @@ services:
       PROXY_HOST: proxy          # 节目包 UDP 发送目标(代理)
       PROXY_UDP_PORT: "5000"
       PACKET_INTERVAL: "0.5"     # 每频道发包间隔(秒)
+      TRACE_SAMPLE_SIZE: "8"     # 每次诊断取样的节目包数量
     ports:
       - "9000:9000"              # 源控制面: http://localhost:9000/docs
 
@@ -15,6 +16,9 @@ services:
     environment:
       SOURCE_URL: http://source:9000
       UDP_LISTEN_PORT: "5000"
+      MAX_QUEUE: "200"           # 每机顶盒节目包队列上限 (溢出丢最旧)
+      DIAG_CONFIRM_TIMEOUT: "10" # 诊断等源端确认的最长秒数
+      DIAG_GRACE: "1"            # 源确认后再等迟到包的窗口(秒)
     ports:
       - "8000:8000"              # 机顶盒 API: http://localhost:8000/docs
       - "5000:5000/udp"          # 接收源转发的节目包
